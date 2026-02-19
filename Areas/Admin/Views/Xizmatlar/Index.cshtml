@@ -1,0 +1,89 @@
+﻿@model IEnumerable<FitnessZal.Models.Xizmatlar>
+@{
+    ViewData["Title"] = "Xizmatlar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-briefcase me-2"></i>Xizmatlar Ro'yxati</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Yangi Xizmat Qo'shish
+    </a>
+</div>
+
+<div class="row">
+    @if (Model.Any())
+    {
+        foreach (var xizmat in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(xizmat.Rasm))
+                    {
+                        <img src="~/images/xizmatlar/@xizmat.Rasm" class="card-img-top" alt="@xizmat.Nomi" style="height: 200px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-image fa-4x text-white"></i>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@xizmat.Nomi</h5>
+                        <p class="card-text text-muted">@xizmat.Tavsif</p>
+                        <h4 class="text-primary">@xizmat.Narx.ToString("N0") so'm</h4>
+                        <div class="mt-3">
+                            @if (xizmat.Faol)
+                            {
+                                <span class="badge bg-success">Faol</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Nofaol</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-flex gap-2">
+                            <a asp-action="Edit" asp-route-id="@xizmat.Id" class="btn btn-sm btn-primary flex-fill">
+                                <i class="fas fa-edit"></i> Tahrirlash
+                            </a>
+                            <button class="btn btn-sm btn-danger" onclick="deleteXizmat(@xizmat.Id)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="custom-table">
+                <div class="p-5 text-center text-muted">
+                    <i class="fas fa-briefcase fa-4x mb-3 d-block"></i>
+                    <h4>Hozircha xizmatlar yo'q</h4>
+                    <a asp-action="Create" class="btn btn-primary mt-3">
+                        <i class="fas fa-plus me-2"></i>Birinchi xizmatni qo'shing
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function deleteXizmat(id) {
+            if (confirm('Rostdan ham o\'chirmoqchimisiz?')) {
+                $.post('@Url.Action("Delete")', { id: id })
+                    .done(function () {
+                        location.reload();
+                    })
+                    .fail(function () {
+                        alert('Xatolik yuz berdi!');
+                    });
+            }
+        }
+    </script>
+}

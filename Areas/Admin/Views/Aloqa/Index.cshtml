@@ -1,0 +1,206 @@
+﻿@model IEnumerable<FitnessZal.Models.Aloqa>
+@{
+    ViewData["Title"] = "Aloqa xabarlari";
+    var yangiXabarlar = ViewBag.YangiXabarlar as int? ?? 0;
+}
+
+<div class="mb-4">
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-warning">
+        <i class="fas fa-home me-2"></i>Bosh sahifa
+    </a>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="text-white">
+            <i class="fas fa-envelope me-2 text-warning"></i>Aloqa xabarlari
+        </h2>
+        @if (yangiXabarlar > 0)
+        {
+            <p class="text-warning mb-0">
+                <i class="fas fa-bell me-2"></i>@yangiXabarlar ta yangi xabar
+            </p>
+        }
+    </div>
+    <div>
+        <span class="badge bg-secondary">Jami: @Model.Count()</span>
+        @if (yangiXabarlar > 0)
+        {
+            <span class="badge bg-warning text-dark ms-2">Yangi: @yangiXabarlar</span>
+        }
+    </div>
+</div>
+
+<!-- Muvaffaqiyat xabari -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header py-3" style="background-color: #2d2d2d;">
+        <h5 class="mb-0 text-white">
+            <i class="fas fa-list me-2 text-warning"></i>Xabarlar ro'yxati
+        </h5>
+    </div>
+
+    <div class="card-body p-0">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0">
+                    <thead style="background-color: #1a1a1a;">
+                        <tr>
+                            <th style="width: 40px;"></th>
+                            <th>Yuboruvchi</th>
+                            <th>Kontakt</th>
+                            <th>Mavzu</th>
+                            <th>Sana</th>
+                            <th style="width: 180px;" class="text-center">Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var aloqa in Model)
+                        {
+                            <tr class="@(aloqa.Oqilgan ? "" : "fw-bold")" style="@(aloqa.Oqilgan ? "" : "background-color: rgba(248, 183, 57, 0.1) !important;")">
+                                <!-- Holat -->
+                                <td class="align-middle text-center">
+                                    @if (!aloqa.Oqilgan)
+                                    {
+                                        <span class="badge bg-warning text-dark px-2">YANGI</span>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-check text-success"></i>
+                                    }
+                                </td>
+
+                                <!-- Yuboruvchi -->
+                                <td class="align-middle">
+                                    <strong class="@(aloqa.Oqilgan ? "text-white" : "text-warning")">@aloqa.Ism</strong>
+                                </td>
+
+                                <!-- Kontakt -->
+                                <td class="align-middle">
+                                    <div class="mb-1">
+                                        <i class="fas fa-envelope text-warning me-1 fa-sm"></i>
+                                        <small>@aloqa.Email</small>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(aloqa.Telefon))
+                                    {
+                                        <div>
+                                            <i class="fas fa-phone text-warning me-1 fa-sm"></i>
+                                            <small>@aloqa.Telefon</small>
+                                        </div>
+                                    }
+                                </td>
+
+                                <!-- Mavzu -->
+                                <td class="align-middle">
+                                    <span class="@(aloqa.Oqilgan ? "text-white" : "text-warning")">@aloqa.Mavzu</span>
+                                    @if (!string.IsNullOrEmpty(aloqa.Xabar) && aloqa.Xabar.Length > 50)
+                                    {
+                                        <br>
+                                        <small class="text-muted">@aloqa.Xabar.Substring(0, Math.Min(50, aloqa.Xabar.Length))...</small>
+                                    }
+                                </td>
+
+                                <!-- Sana -->
+                                <td class="align-middle">
+                                    <small>@aloqa.YuborilganSana.ToString("dd.MM.yyyy")</small>
+                                    <br>
+                                    <small class="text-muted">@aloqa.YuborilganSana.ToString("HH:mm")</small>
+                                </td>
+
+                                <!-- Amallar -->
+                                <td class="align-middle text-center">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <!-- Ko'rish -->
+                                        <a asp-action="Details" asp-route-id="@aloqa.Id" class="btn btn-info" title="Ko'rish">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+
+                                        <!-- O'qilgan/O'qilmagan -->
+                                        @if (!aloqa.Oqilgan)
+                                        {
+                                            <form asp-action="MarkAsRead" asp-route-id="@aloqa.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-success" title="O'qilgan deb belgilash">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <form asp-action="MarkAsUnread" asp-route-id="@aloqa.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-warning" title="O'qilmagan deb belgilash">
+                                                    <i class="fas fa-envelope"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <!-- O'chirish -->
+                                        <form asp-action="Delete" asp-route-id="@aloqa.Id" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-danger" title="O'chirish" onclick="return confirm('Xabarni o\'chirishni tasdiqlaysizmi?');">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <!-- Xabarlar yo'q -->
+            <div class="text-center py-5">
+                <i class="fas fa-envelope-open fa-5x text-muted mb-4"></i>
+                <h4 class="text-white">Hali xabarlar yo'q</h4>
+                <p class="text-muted">Mijozlardan xabarlar kelganda bu yerda ko'rinadi</p>
+                <a asp-area="" asp-controller="Home" asp-action="Aloqa" class="btn btn-outline-warning mt-3">
+                    <i class="fas fa-external-link-alt me-2"></i>Aloqa sahifasiga o'tish
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Statistika -->
+@if (Model.Any())
+{
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card bg-dark">
+                <div class="card-body text-center">
+                    <h1 class="text-warning">@Model.Count()</h1>
+                    <p class="text-white mb-0">Jami xabar</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark">
+                <div class="card-body text-center">
+                    <h1 class="text-success">@Model.Count(x => x.Oqilgan)</h1>
+                    <p class="text-white mb-0">O'qilgan</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark">
+                <div class="card-body text-center">
+                    <h1 class="text-warning">@yangiXabarlar</h1>
+                    <p class="text-white mb-0">Yangi xabar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,227 @@
+﻿@model IEnumerable<FitnessZal.Models.Mashgulotlar>
+@{
+    ViewData["Title"] = "Mashg'ulot jadvali";
+    var kunlar = new[] { "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba", "Yakshanba" };
+}
+
+<!-- Hero Section -->
+<div class="hero-section text-center text-white py-5" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('/assets/img/hero-bg.jpg'); background-size: cover; background-position: center; min-height: 40vh; display: flex; align-items: center; justify-content: center;">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Mashg'ulot jadvali</h1>
+        <p class="lead" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Haftalik mashg'ulotlar va darslar jadvali</p>
+        <div class="mt-4">
+            <span class="badge bg-warning text-dark px-4 py-2 me-2">
+                <i class="fas fa-calendar-week me-2"></i>Haftalik yangilanadi
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Schedule Section -->
+<section class="py-5" style="background-color: #0f0f0f;">
+    <div class="container">
+        <!-- Filter Buttons -->
+        <div class="text-center mb-5">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-warning active" onclick="filterDay('all')">
+                    <i class="fas fa-calendar me-2"></i>Barchasi
+                </button>
+                @foreach (var kun in kunlar)
+                {
+                    <button type="button" class="btn btn-outline-warning" onclick="filterDay('@kun')">@kun</button>
+                }
+            </div>
+        </div>
+
+        @if (Model.Any())
+        {
+            @foreach (var kun in kunlar)
+            {
+                var kunMashgulotlari = Model.Where(m => m.HaftaKuni == kun).OrderBy(m => m.BoshlanishVaqti).ToList();
+                
+                if (kunMashgulotlari.Any())
+                {
+                    <div class="schedule-day mb-5" data-day="@kun">
+                        <div class="card border-0 shadow-lg" style="background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%); border-radius: 20px; overflow: hidden;">
+                            <div class="card-header py-3" style="background: linear-gradient(135deg, #f8b739 0%, #f39c12 100%); border: none;">
+                                <h3 class="mb-0 text-dark fw-bold">
+                                    <i class="fas fa-calendar-day me-2"></i>@kun
+                                </h3>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-dark table-hover mb-0">
+                                        <thead style="background-color: #2d2d2d;">
+                                            <tr>
+                                                <th style="width: 15%;">Vaqt</th>
+                                                <th style="width: 30%;">Mashg'ulot</th>
+                                                <th style="width: 25%;">Murabbiy</th>
+                                                <th style="width: 20%;">Tavsif</th>
+                                                <th style="width: 10%;" class="text-center">Joylar</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var mashgulot in kunMashgulotlari)
+                                            {
+                                                <tr>
+                                                    <td class="align-middle">
+                                                        <div class="d-flex align-items-center">
+                                                            <i class="fas fa-clock text-warning me-2"></i>
+                                                            <strong>@mashgulot.BoshlanishVaqti.ToString(@"hh\:mm") - @mashgulot.TugashVaqti.ToString(@"hh\:mm")</strong>
+                                                        </div>
+                                                    </td>
+                                                    <td class="align-middle">
+                                                        <h6 class="mb-0 text-warning fw-bold">@mashgulot.Nomi</h6>
+                                                    </td>
+                                                    <td class="align-middle">
+                                                        @if (mashgulot.Murabbiy != null)
+                                                        {
+                                                            <div class="d-flex align-items-center">
+                                                                <i class="fas fa-user-tie text-warning me-2"></i>
+                                                                <span>@mashgulot.Murabbiy.Ism @mashgulot.Murabbiy.Familiya</span>
+                                                            </div>
+                                                        }
+                                                    </td>
+                                                    <td class="align-middle">
+                                                        @if (!string.IsNullOrEmpty(mashgulot.Tavsif))
+                                                        {
+                                                            <small class="text-muted">@mashgulot.Tavsif</small>
+                                                        }
+                                                        else
+                                                        {
+                                                            <small class="text-muted">-</small>
+                                                        }
+                                                    </td>
+                                                    <td class="align-middle text-center">
+                                                        <span class="badge bg-success px-3 py-2">
+                                                            <i class="fas fa-users me-1"></i>@mashgulot.MaksimalIshtirokchilar
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-calendar-times fa-5x text-muted mb-4"></i>
+                <h3 class="text-white">Hozircha mashg'ulotlar jadvali mavjud emas</h3>
+                <p class="text-muted">Tez orada yangi mashg'ulotlar qo'shiladi</p>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Info Cards -->
+<section class="py-5" style="background-color: #1a1a1a;">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow h-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px;">
+                    <div class="card-body p-4 text-white text-center">
+                        <i class="fas fa-info-circle fa-3x mb-3"></i>
+                        <h5 class="fw-bold mb-3">Oldindan ro'yxatdan o'tish</h5>
+                        <p class="mb-0">Ba'zi mashg'ulotlar uchun oldindan ro'yxatdan o'tish tavsiya etiladi. Administrator bilan bog'laning.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card border-0 shadow h-100" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 20px;">
+                    <div class="card-body p-4 text-white text-center">
+                        <i class="fas fa-clock fa-3x mb-3"></i>
+                        <h5 class="fw-bold mb-3">Vaqtida kelish</h5>
+                        <p class="mb-0">Mashg'ulotga 10-15 daqiqa oldin kelish tavsiya etiladi. Kechikkan taqdirda kirishga ruxsat berilmasligi mumkin.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card border-0 shadow h-100" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 20px;">
+                    <div class="card-body p-4 text-white text-center">
+                        <i class="fas fa-tshirt fa-3x mb-3"></i>
+                        <h5 class="fw-bold mb-3">Sport kiyimlari</h5>
+                        <p class="mb-0">Mos sport kiyimlari va poyabzal kiyib kelish shart. Dush xonasi va shkafchalar mavjud.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #f8b739 0%, #f39c12 100%);">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3 text-dark">Mashg'ulotga yozilish</h2>
+        <p class="lead mb-4 text-dark">Bugun boshlang va o'zgarishlarni his qiling!</p>
+        <a href="@Url.Action("Aloqa")" class="btn btn-dark btn-lg px-5 py-3 rounded-pill me-3">
+            <i class="fas fa-phone me-2"></i>Bog'lanish
+        </a>
+        <a href="@Url.Action("Tariflar")" class="btn btn-outline-dark btn-lg px-5 py-3 rounded-pill">
+            <i class="fas fa-tags me-2"></i>Tariflarni ko'rish
+        </a>
+    </div>
+</section>
+
+<script>
+    function filterDay(day) {
+        // Remove active class from all buttons
+        document.querySelectorAll('.btn-group button').forEach(btn => {
+            btn.classList.remove('active', 'btn-warning');
+            btn.classList.add('btn-outline-warning');
+        });
+        
+        // Add active class to clicked button
+        event.target.classList.remove('btn-outline-warning');
+        event.target.classList.add('active', 'btn-warning');
+        
+        // Show/hide schedule days
+        document.querySelectorAll('.schedule-day').forEach(dayEl => {
+            if (day === 'all') {
+                dayEl.style.display = 'block';
+            } else {
+                if (dayEl.getAttribute('data-day') === day) {
+                    dayEl.style.display = 'block';
+                } else {
+                    dayEl.style.display = 'none';
+                }
+            }
+        });
+    }
+</script>
+
+<style>
+    .schedule-day {
+        animation: fadeIn 0.5s ease;
+    }
+    
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .table-dark tbody tr {
+        border-bottom: 1px solid #2d2d2d;
+    }
+    
+    .table-dark tbody tr:hover {
+        background-color: rgba(248, 183, 57, 0.1);
+    }
+    
+    .btn-group button {
+        transition: all 0.3s ease;
+    }
+</style>

@@ -1,0 +1,377 @@
+﻿@{
+    ViewData["Title"] = "Fitness Zal - Bosh Sahifa";
+    var xizmatlar = ViewBag.Xizmatlar as List<FitnessZal.Models.Xizmatlar>;
+    var tariflar = ViewBag.Tariflar as List<FitnessZal.Models.Tariflar>;
+    var murabbiylar = ViewBag.Murabbiylar as List<FitnessZal.Models.Murabbiylar>;
+    var mashgulotlar = ViewBag.Mashgulotlar as List<FitnessZal.Models.Mashgulotlar>;
+    var aksiyalar = ViewBag.Aksiyalar as List<FitnessZal.Models.Aksiya>;
+}
+
+<!-- Hero Section (Carousel) Start -->
+<div class="header-carousel owl-carousel overflow-hidden bg-dark">
+    <div class="header-carousel-item hero-section">
+        <div class="hero-bg-half-1"></div>
+        <div class="carousel-caption">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7 animated fadeInLeft">
+                        <div class="text-sm-center text-md-start">
+                            <h4 class="text-primary text-uppercase fw-bold mb-4">Bizning Fitness Markazimizga Xush Kelibsiz</h4>
+                            <h1 class="display-1 text-white mb-4">Eng yaxshi fitness markazi endi sizning shahringizda</h1>
+                            <p class="mb-5 fs-5">Professional murabbiylar, zamonaviy jihozlar va qulay narxlar. Sizning salomatlik va fitnes maqsadlaringizga erishishda yordamchimiz bo'lamiz!</p>
+                            <div class="d-flex justify-content-center justify-content-md-start flex-shrink-0 mb-4">
+                                <a class="btn btn-primary py-3 px-4 px-md-5 me-2" asp-action="Tariflar"><span>A'zolik tariflari</span></a>
+                                <a class="btn btn-dark py-3 px-4 px-md-5 ms-2" asp-action="Jadval"><span>Mashg'ulot jadvali</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="header-carousel-item hero-section">
+        <div class="hero-bg-half-2"></div>
+        <div class="carousel-caption">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7 animated fadeInLeft">
+                        <div class="text-sm-center text-md-start">
+                            <h4 class="text-primary text-uppercase fw-bold mb-4">Sog'lom turmush tarzi boshlang</h4>
+                            <h1 class="display-2 text-white mb-4">Mashq qilish orqali sog'ligingizni saqlang</h1>
+                            <p class="mb-5 fs-5">Zamonaviy jihozlar, professional murabbiylar va do'stona muhit. Sizning maqsadlaringizga erishishda hamrohingizmiz!</p>
+                            <div class="d-flex justify-content-center justify-content-md-start flex-shrink-0 mb-4">
+                                <a class="btn btn-primary py-3 px-4 px-md-5 me-2" asp-action="Tariflar"><span>A'zolik tariflari</span></a>
+                                <a class="btn btn-dark py-3 px-4 px-md-5 ms-2" asp-action="Jadval"><span>Mashg'ulot jadvali</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Section End -->
+<!-- Biz haqimizda (qisqa) Start -->
+<div class="container-fluid about pt-5">
+    <div class="container pt-5">
+        <div class="row g-5">
+            <div class="col-xl-6 wow fadeInLeft" data-wow-delay="0.2s">
+                <div class="about-content h-100">
+                    <h4 class="text-primary">Fitness Markazi Haqida</h4>
+                    <h1 class="display-4 text-white mb-4">Biz sizning potentsialingizni to'liq ochishda va maqsadlaringizga erishishda eng yaxshimiz</h1>
+                    <p class="mb-4">Bizning fitness markazimiz zamonaviy jihozlar, professional murabbiylar va qulay narxlar bilan ta'minlangan. Har bir mijozning individual ehtiyojlariga e'tibor qaratamiz va sizning sog'ligingiz hamda fitnes maqsadlaringizga erishishda yordam beramiz.</p>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
+                                    <i class="fas fa-users fa-2x text-white"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h4 class="text-white">@ViewBag.JamiAzolar+</h4>
+                                    <p class="mb-0">Jami a'zolar</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
+                                    <i class="fas fa-dumbbell fa-2x text-white"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h4 class="text-white">@ViewBag.JamiMurabbiylar+</h4>
+                                    <p class="mb-0">Professional murabbiylar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 align-items-center">
+                        <div class="col-sm-6">
+                            <a asp-action="Haqimizda" class="btn btn-primary py-3 px-5"><span>Batafsil ma'lumot</span></a>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex flex-shrink-0 ps-4">
+                                <a href="tel:+998901234567" class="btn btn-light btn-lg-square position-relative wow tada" data-wow-delay=".9s">
+                                    <i class="fa fa-phone-alt fa-2x"></i>
+                                </a>
+                                <div class="d-flex flex-column ms-3">
+                                    <span>Mutaxassislarga qo'ng'iroq qiling</span>
+                                    <a href="tel:+998901234567"><span class="text-white">+998 90 123 45 67</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="about-img h-100">
+                    <div class="about-img-inner d-flex h-100">
+                        <img src="~/img/about-2.png" class="img-fluid w-100" style="object-fit: cover;" alt="About">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Biz haqimizda End -->
+<!-- Xizmatlar Start -->
+<div class="container-fluid feature bg-light py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+            <h4 class="text-primary">Bizning Xizmatlarimiz</h4>
+            <h1 class="display-4 mb-4">Biz taklif qiladigan xizmatlar</h1>
+            <p class="mb-0">Zamonaviy jihozlar va professional murabbiylar yordamida fitnes maqsadlaringizga erishing. Turli xil xizmatlarimiz bilan har kimga mos tanlov topish mumkin!</p>
+        </div>
+        <div class="row g-4">
+            @if (xizmatlar != null && xizmatlar.Any())
+            {
+                foreach (var xizmat in xizmatlar)
+                {
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="feature-item h-100">
+                            <div class="feature-img">
+                                @if (!string.IsNullOrEmpty(xizmat.Rasm))
+                                {
+                                    <img src="~/images/xizmatlar/@xizmat.Rasm" class="img-fluid w-100" alt="@xizmat.Nomi">
+                                }
+                                else
+                                {
+                                    <img src="~/img/feature-1.jpg" class="img-fluid w-100" alt="@xizmat.Nomi">
+                                }
+                            </div>
+                            <div class="feature-content p-4">
+                                <h4 class="mb-3">@xizmat.Nomi</h4>
+                                <p class="mb-4">@xizmat.Tavsif</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="text-primary mb-0">@xizmat.Narx.ToString("N0") so'm</h5>
+                                    <a asp-action="Xizmatlar" class="btn btn-primary py-2 px-4"><span>Batafsil</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-action="Xizmatlar" class="btn btn-primary py-3 px-5"><span>Barcha xizmatlar</span></a>
+        </div>
+    </div>
+</div>
+<!-- Xizmatlar End -->
+<!-- A'zolik Tariflari Start -->
+<div class="container-fluid courses overflow-hidden py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+            <h4 class="text-primary">A'zolik Tariflari</h4>
+            <h1 class="display-4 text-white mb-4">O'zingizga mos tarifni tanlang</h1>
+            <p class="text-white mb-0">Turli xil tariflarimiz sizning ehtiyojlaringizga mos keladi. Har bir tarif o'z afzalliklari bilan birga keladi!</p>
+        </div>
+        <div class="row gy-4 gx-0 justify-content-center">
+            @if (tariflar != null && tariflar.Any())
+            {
+                int delay = 2;
+                foreach (var tarif in tariflar)
+                {
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.@(delay)s">
+                        <div class="courses-item h-100">
+                            <div class="courses-item-inner p-4">
+                                <div class="text-center mb-4">
+                                    <h3 class="text-primary">@tarif.Nomi</h3>
+                                    <h1 class="display-4 text-white">@tarif.Narx.ToString("N0")</h1>
+                                    <p class="text-white-50">so'm / @tarif.Muddat kun</p>
+                                </div>
+                                <div class="mb-4">
+                                    <p class="text-white mb-3">@tarif.Tavsif</p>
+                                    @if (!string.IsNullOrEmpty(tarif.Qamrovi))
+                                    {
+                                        <h5 class="text-primary mb-3">Qamrovi:</h5>
+                                        <ul class="list-unstyled">
+                                            @foreach (var item in tarif.Qamrovi.Split(','))
+                                            {
+                                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> @item.Trim()</li>
+                                            }
+                                        </ul>
+                                    }
+                                </div>
+                                <a asp-action="Tariflar" class="btn btn-primary w-100 py-3"><span>Tanlash</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    delay += 2;
+                }
+            }
+        </div>
+    </div>
+</div>
+<!-- A'zolik Tariflari End -->
+<!-- Mashg'ulot Jadvali Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+            <h4 class="text-primary">Mashg'ulotlar Jadvali</h4>
+            <h1 class="display-4 mb-4">Haftalik jadval</h1>
+            <p class="mb-0">Turli xil mashg'ulotlar va professional murabbiylar bilan ishlash imkoniyati</p>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Sana</th>
+                        <th>Mashg'ulot</th>
+                        <th>Vaqt</th>
+                        <th>Murabbiy</th>
+                        <th>Joylar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (mashgulotlar != null && mashgulotlar.Any())
+                    {
+                        foreach (var mashgulot in mashgulotlar.Take(5))
+                        {
+                            <tr>
+                                <td>@mashgulot.Sana.ToString("dd.MM.yyyy")</td>
+                                <td><strong>@mashgulot.Nomi</strong></td>
+                                <td>@mashgulot.BoshlanishVaqti.ToString(@"hh\:mm") - @mashgulot.TugashVaqti.ToString(@"hh\:mm")</td>
+                                <td>@mashgulot.Murabbiy?.Ism @mashgulot.Murabbiy?.Familiya</td>
+                                <td>@mashgulot.HozirgiIshtirokchilar / @mashgulot.MaksimalIshtirokchilar</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center">Hozircha mashg'ulotlar yo'q</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="text-center mt-4">
+            <a asp-action="Jadval" class="btn btn-primary py-3 px-5"><span>To'liq jadval</span></a>
+        </div>
+    </div>
+</div>
+<!-- Mashg'ulot Jadvali End -->
+<!-- Murabbiylar Start -->
+<div class="container-fluid team py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+            <h4 class="text-primary">Bizning Murabbiylar</h4>
+            <h1 class="display-4 mb-4">Professional jamoamiz bilan tanishing</h1>
+            <p class="mb-0">Tajribali va malakali murabbiylarimiz sizga maqsadlaringizga erishishda yordam beradi</p>
+        </div>
+        <div class="row gy-5 gy-lg-4 gx-4">
+            @if (murabbiylar != null && murabbiylar.Any())
+            {
+                int delay = 2;
+                foreach (var murabbiy in murabbiylar)
+                {
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.@(delay)s">
+                        <div class="team-item">
+                            <div class="team-img">
+                                @if (!string.IsNullOrEmpty(murabbiy.Rasm))
+                                {
+                                    <img src="~/images/murabbiylar/@murabbiy.Rasm" class="img-fluid w-100" alt="@murabbiy.Ism">
+                                }
+                                else
+                                {
+                                    <img src="~/img/team-1.jpg" class="img-fluid w-100" alt="@murabbiy.Ism">
+                                }
+                            </div>
+                            <div class="team-content">
+                                <h4>@murabbiy.Ism @murabbiy.Familiya</h4>
+                                <p class="mb-1">@murabbiy.Yunalish</p>
+                                <p class="mb-0"><small>Tajriba: @murabbiy.Tajriba yil</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    delay += 2;
+                }
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-action="Murabbiylar" class="btn btn-primary py-3 px-5"><span>Barcha murabbiylar</span></a>
+        </div>
+    </div>
+</div>
+<!-- Murabbiylar End -->
+<!-- Aksiya Start -->
+@if (aksiyalar != null && aksiyalar.Any())
+{
+    <div class="container-fluid blog py-5">
+        <div class="container py-5">
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+                <h4 class="text-primary">Aksiya va Chegirmalar</h4>
+                <h1 class="display-4 mb-4">Amaldagi takliflar</h1>
+                <p class="mb-0">Maxsus chegirmalar va aksiyalardan foydalaning!</p>
+            </div>
+            <div class="row g-4">
+                @foreach (var aksiya in aksiyalar)
+                {
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="blog-item">
+                            <div class="blog-img p-4 pb-0">
+                                @if (!string.IsNullOrEmpty(aksiya.Rasm))
+                                {
+                                    <img src="~/images/aksiya/@aksiya.Rasm" class="img-fluid w-100" alt="@aksiya.Nomi">
+                                }
+                                else
+                                {
+                                    <img src="~/img/feature-1.jpg" class="img-fluid w-100" alt="@aksiya.Nomi">
+                                }
+                            </div>
+                            <div class="blog-content p-4">
+                                <div class="blog-comment d-flex justify-content-between py-2 px-3 mb-4">
+                                    <div class="small">
+                                        <span class="fas fa-percent text-primary me-2"></span>
+                                        @aksiya.FoizChegirma% chegirma
+                                    </div>
+                                    <div class="small">
+                                        <span class="fa fa-calendar text-primary me-2"></span>
+                                        @aksiya.TugashSana.ToString("dd.MM.yyyy") gacha
+                                    </div>
+                                </div>
+                                <h4 class="mb-3">@aksiya.Nomi</h4>
+                                <p class="mb-3">@aksiya.Tavsif</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+<!-- Aksiya End -->
+
+<style>
+    .card:hover {
+        transform: translateY(-10px) !important;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-warning {
+        background-color: #f8b739 !important;
+        border-color: #f8b739 !important;
+        color: black !important;
+        font-weight: 600;
+    }
+
+        .btn-warning:hover {
+            background-color: #f39c12 !important;
+            border-color: #f39c12 !important;
+            transform: scale(1.05);
+        }
+
+    .btn-outline-warning {
+        border-color: #f8b739 !important;
+        color: #f8b739 !important;
+        font-weight: 600;
+    }
+
+        .btn-outline-warning:hover {
+            background-color: #f8b739 !important;
+            border-color: #f8b739 !important;
+            color: black !important;
+        }
+</style>

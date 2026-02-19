@@ -1,0 +1,89 @@
+﻿@model IEnumerable<FitnessZal.Models.Aksiya>
+@{
+    ViewData["Title"] = "Aksiyalar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-white">Aksiyalar ro'yxati</h2>
+    <a asp-action="Create" class="btn btn-warning btn-lg">
+        <i class="fas fa-plus me-2"></i>Yangi aksiya qo'shish
+    </a>
+</div>
+
+<div class="row">
+    @foreach (var aksiya in Model)
+    {
+        var isActive = aksiya.Faol && aksiya.BoshlanishSana <= DateTime.Now && aksiya.TugashSana >= DateTime.Now;
+
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(aksiya.Rasm))
+                    {
+                        <img src="~/images/aksiya/@aksiya.Rasm" class="img-fluid rounded mb-3" alt="@aksiya.Nomi" style="height: 200px; width: 100%; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="mb-3 d-flex align-items-center justify-content-center" style="height: 200px; background: linear-gradient(135deg, #f8b739 0%, #f39c12 100%); border-radius: 10px;">
+                            <i class="fas fa-percent fa-4x text-white"></i>
+                        </div>
+                    }
+
+                    <h4 class="text-warning">@aksiya.Nomi</h4>
+                    <p class="text-light">@aksiya.Tavsif</p>
+
+                    <div class="mb-3">
+                        <h2 class="text-white mb-0">@aksiya.FoizChegirma%</h2>
+                        <small class="text-muted">Chegirma</small>
+                    </div>
+
+                    <p class="text-light small mb-2">
+                        <i class="fas fa-calendar-alt text-warning me-2"></i>
+                        @aksiya.BoshlanishSana.ToString("dd.MM.yyyy") - @aksiya.TugashSana.ToString("dd.MM.yyyy")
+                    </p>
+
+                    @if (isActive)
+                    {
+                        <span class="badge bg-success mb-3">Faol</span>
+                    }
+                    else if (aksiya.TugashSana < DateTime.Now)
+                    {
+                        <span class="badge bg-danger mb-3">Tugagan</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary mb-3">Nofaol</span>
+                    }
+
+                    <hr style="border-color: #2d2d2d;">
+
+                    <div class="btn-group w-100">
+                        <a asp-action="Edit" asp-route-id="@aksiya.Id" class="btn btn-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form asp-action="Delete" asp-route-id="@aksiya.Id" method="post" class="d-inline" onsubmit="return confirm('O\'chirmoqchimisiz?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="fas fa-percent fa-5x text-muted mb-4"></i>
+            <h4 class="text-white">Hali aksiyalar yo'q</h4>
+            <p class="text-muted">Birinchi aksiyani qo'shing</p>
+            <a asp-action="Create" class="btn btn-warning mt-3">
+                <i class="fas fa-plus me-2"></i>Aksiya qo'shish
+            </a>
+        </div>
+    </div>
+}

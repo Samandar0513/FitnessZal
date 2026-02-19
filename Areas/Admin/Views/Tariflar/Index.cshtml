@@ -1,0 +1,176 @@
+﻿@model IEnumerable<FitnessZal.Models.Tariflar>
+@{
+    ViewData["Title"] = "Tariflar boshqaruvi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="text-white">
+            <i class="fas fa-tags me-2 text-warning"></i>Tariflar boshqaruvi
+        </h2>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-warning">
+            <i class="fas fa-plus me-2"></i>Yangi tarif
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header py-3" style="background-color: #2d2d2d;">
+        <h5 class="mb-0 text-white">
+            <i class="fas fa-list me-2 text-warning"></i>Tariflar ro'yxati
+        </h5>
+    </div>
+
+    <div class="card-body p-0">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0">
+                    <thead style="background-color: #1a1a1a;">
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>Nomi</th>
+                            <th>Narxi</th>
+                            <th>Muddat</th>
+                            <th>Qamrovi</th>
+                            <th>Holati</th>
+                            <th style="width: 180px;" class="text-center">Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var tarif in Model)
+                        {
+                            <tr>
+                                <td class="align-middle">@tarif.Id</td>
+                                <td class="align-middle">
+                                    <strong class="text-white">@tarif.Nomi</strong>
+                                    <br>
+                                    <small class="text-muted">@tarif.Tavsif?.Substring(0, Math.Min(50, tarif.Tavsif?.Length ?? 0))...</small>
+                                </td>
+                                <td class="align-middle">
+                                    <h5 class="text-warning mb-0">@tarif.Narx.ToString("N0") so'm</h5>
+                                    <small>@tarif.Muddat kun</small>
+                                </td>
+                                <td class="align-middle">@tarif.Muddat kun</td>
+                                <td class="align-middle">
+                                    @if (!string.IsNullOrEmpty(tarif.Qamrovi))
+                                    {
+                                        <small>@tarif.Qamrovi.Substring(0, Math.Min(50, tarif.Qamrovi.Length))...</small>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Qamrovi yo'q</span>
+                                    }
+                                </td>
+                                <td class="align-middle">
+                                    @if (tarif.Faol)
+                                    {
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check me-1"></i>Faol
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            <i class="fas fa-times me-1"></i>Nofaol
+                                        </span>
+                                    }
+                                </td>
+                                <td class="align-middle text-center">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Edit" asp-route-id="@tarif.Id" class="btn btn-info" title="Tahrirlash">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form asp-action="ToggleActive" asp-route-id="@tarif.Id" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            @if (tarif.Faol)
+                                            {
+                                                <button type="submit" class="btn btn-warning" title="Nofaol qilish">
+                                                    <i class="fas fa-toggle-on"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="btn btn-secondary" title="Faol qilish">
+                                                    <i class="fas fa-toggle-off"></i>
+                                                </button>
+                                            }
+                                        </form>
+                                        <form asp-action="Delete" asp-route-id="@tarif.Id" method="post" class="d-inline"
+                                              onsubmit="return confirm('Tarifni o\'chirishni tasdiqlaysizmi?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-danger" title="O'chirish">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-tags fa-5x text-muted mb-4"></i>
+                <h4 class="text-white">Hali tariflar yo'q</h4>
+                <p class="text-muted">Yangi tarif qo'shish uchun quyidagi tugmani bosing</p>
+                <a asp-action="Create" class="btn btn-warning">
+                    <i class="fas fa-plus me-2"></i>Yangi tarif qo'shish
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Statistika -->
+@if (Model.Any())
+{
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card bg-dark">
+                <div class="card-body text-center">
+                    <h1 class="text-warning">@Model.Count()</h1>
+                    <p class="text-white mb-0">Jami tarif</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark">
+                <div class="card-body text-center">
+                    <h1 class="text-success">@Model.Count(t => t.Faol)</h1>
+                    <p class="text-white mb-0">Faol tarif</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark">
+                <div class="card-body text-center">
+                    <h1 class="text-secondary">@Model.Count(t => !t.Faol)</h1>
+                    <p class="text-white mb-0">Nofaol tarif</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark">
+                <div class="card-body text-center">
+                    <h1 class="text-primary">@Model.Sum(t => t.Narx).ToString("N0")</h1>
+                    <p class="text-white mb-0">O'rtacha narx</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}

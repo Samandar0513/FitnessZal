@@ -1,0 +1,109 @@
+﻿@model FitnessZal.Models.ViewModels.XizmatEditVM
+@{
+    ViewData["Title"] = "Xizmatni tahrirlash";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-outline-warning">
+        <i class="fas fa-arrow-left me-2"></i>Orqaga
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header py-3">
+                <h4 class="mb-0 text-white">
+                    <i class="fas fa-edit me-2 text-warning"></i>Xizmatni tahrirlash
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <input asp-for="Id" type="hidden" />
+                    <input asp-for="MavjudRasm" type="hidden" />
+
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Nomi" class="form-label text-white">
+                            <i class="fas fa-tag text-warning me-2"></i>Xizmat nomi *
+                        </label>
+                        <input asp-for="Nomi" class="form-control form-control-lg" />
+                        <span asp-validation-for="Nomi" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Tavsif" class="form-label text-white">
+                            <i class="fas fa-align-left text-warning me-2"></i>Tavsif *
+                        </label>
+                        <textarea asp-for="Tavsif" class="form-control form-control-lg" rows="4"></textarea>
+                        <span asp-validation-for="Tavsif" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Narx" class="form-label text-white">
+                            <i class="fas fa-money-bill-wave text-warning me-2"></i>Narxi (so'm/oy) *
+                        </label>
+                        <input asp-for="Narx" type="number" class="form-control form-control-lg" />
+                        <span asp-validation-for="Narx" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="Faol" type="checkbox" class="form-check-input" id="faolCheck" />
+                            <label asp-for="Faol" class="form-check-label text-white" for="faolCheck">
+                                <i class="fas fa-toggle-on text-warning me-2"></i>Faol
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="RasmFile" class="form-label text-white">
+                            <i class="fas fa-image text-warning me-2"></i>Yangi rasm
+                        </label>
+                        <input asp-for="RasmFile" type="file" class="form-control form-control-lg" accept="image/*" onchange="previewImage(event)" />
+                        <span asp-validation-for="RasmFile" class="text-danger"></span>
+
+                        @if (!string.IsNullOrEmpty(Model.MavjudRasm))
+                        {
+                            <div class="mt-3">
+                                <p class="text-white mb-2">Joriy rasm:</p>
+                                <img src="@Model.MavjudRasm" alt="Current" class="img-fluid rounded" style="max-width: 400px;" />
+                            </div>
+                        }
+
+                        <div id="imagePreview" class="mt-3 text-center" style="display: none;">
+                            <p class="text-white mb-2">Yangi rasm:</p>
+                            <img id="preview" src="" alt="Preview" style="max-width: 400px; border-radius: 10px;" />
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg py-3">
+                            <i class="fas fa-save me-2"></i>O'zgarishlarni saqlash
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg py-3">
+                            <i class="fas fa-times me-2"></i>Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var preview = document.getElementById('preview');
+                var previewDiv = document.getElementById('imagePreview');
+                preview.src = reader.result;
+                previewDiv.style.display = 'block';
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+}

@@ -1,0 +1,214 @@
+﻿@model FitnessZal.Models.Aloqa
+@{
+    ViewData["Title"] = "Xabar tafsilotlari";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-outline-warning">
+        <i class="fas fa-arrow-left me-2"></i>Orqaga
+    </a>
+</div>
+
+<div class="row">
+    <!-- Asosiy ma'lumotlar -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header py-3" style="background-color: #2d2d2d;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0 text-white">
+                        <i class="fas fa-envelope me-2 text-warning"></i>Xabar tafsilotlari
+                    </h4>
+                    @if (!Model.Oqilgan)
+                    {
+                        <span class="badge bg-warning text-dark px-3 py-2">
+                            <i class="fas fa-star me-1"></i>YANGI XABAR
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success px-3 py-2">
+                            <i class="fas fa-check me-1"></i>O'QILGAN
+                        </span>
+                    }
+                </div>
+            </div>
+
+            <div class="card-body">
+                <!-- Yuboruvchi ma'lumotlari -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted mb-2">
+                            <i class="fas fa-user text-warning me-2"></i>Yuboruvchi
+                        </label>
+                        <h5 class="text-white">@Model.Ism</h5>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted mb-2">
+                            <i class="fas fa-calendar text-warning me-2"></i>Yuborilgan sana
+                        </label>
+                        <h5 class="text-white">@Model.YuborilganSana.ToString("dd.MM.yyyy HH:mm")</h5>
+                    </div>
+                </div>
+
+                <!-- Kontakt ma'lumotlari -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted mb-2">
+                            <i class="fas fa-envelope text-warning me-2"></i>Email
+                        </label>
+                        <h6>
+                            <a href="mailto:@Model.Email" class="text-warning">
+                                @Model.Email
+                            </a>
+                        </h6>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Telefon))
+                    {
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted mb-2">
+                                <i class="fas fa-phone text-warning me-2"></i>Telefon
+                            </label>
+                            <h6>
+                                <a href="tel:@Model.Telefon" class="text-warning">
+                                    @Model.Telefon
+                                </a>
+                            </h6>
+                        </div>
+                    }
+                </div>
+
+                <!-- Mavzu -->
+                <div class="mb-4">
+                    <label class="text-muted mb-2">
+                        <i class="fas fa-tag text-warning me-2"></i>Mavzu
+                    </label>
+                    <h5 class="text-white">@Model.Mavzu</h5>
+                </div>
+
+                <!-- Xabar matni -->
+                <div class="mb-4">
+                    <label class="text-muted mb-2">
+                        <i class="fas fa-comment-alt text-warning me-2"></i>Xabar
+                    </label>
+                    <div class="card bg-dark">
+                        <div class="card-body">
+                            <p class="text-light" style="white-space: pre-wrap; line-height: 1.6;">@Model.Xabar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Amallar -->
+                <div class="d-flex gap-2 flex-wrap mt-4">
+                    <!-- O'qilgan/O'qilmagan -->
+                    @if (!Model.Oqilgan)
+                    {
+                        <form asp-action="MarkAsRead" asp-route-id="@Model.Id" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check me-2"></i>O'qilgan deb belgilash
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="MarkAsUnread" asp-route-id="@Model.Id" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-envelope me-2"></i>O'qilmagan deb belgilash
+                            </button>
+                        </form>
+                    }
+
+                    <!-- Javob berish -->
+                    <a href="mailto:@Model.Email?subject=RE: @Model.Mavzu" class="btn btn-info">
+                        <i class="fas fa-reply me-2"></i>Javob berish
+                    </a>
+
+                    <!-- Telefon qilish -->
+                    @if (!string.IsNullOrEmpty(Model.Telefon))
+                    {
+                        <a href="tel:@Model.Telefon" class="btn btn-primary">
+                            <i class="fas fa-phone me-2"></i>Telefon qilish
+                        </a>
+                    }
+
+                    <!-- O'chirish -->
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?');">
+                            <i class="fas fa-trash me-2"></i>O'chirish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tezkor amallar paneli -->
+    <div class="col-lg-4">
+        <!-- Tezkor harakatlar -->
+        <div class="card mb-4">
+            <div class="card-header py-3" style="background-color: #2d2d2d;">
+                <h5 class="mb-0 text-white">
+                    <i class="fas fa-bolt me-2 text-warning"></i>Tezkor harakatlar
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="mailto:@Model.Email?subject=RE: @Model.Mavzu" class="btn btn-outline-warning">
+                        <i class="fas fa-reply me-2"></i>Emailga javob berish
+                    </a>
+                    @if (!string.IsNullOrEmpty(Model.Telefon))
+                    {
+                        <a href="tel:@Model.Telefon" class="btn btn-outline-primary">
+                            <i class="fas fa-phone me-2"></i>Telefon qilish
+                        </a>
+                    }
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-list me-2"></i>Barcha xabarlar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ma'lumot paneli -->
+        <div class="card">
+            <div class="card-header py-3" style="background-color: #2d2d2d;">
+                <h5 class="mb-0 text-white">
+                    <i class="fas fa-info-circle me-2 text-warning"></i>Ma'lumot
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <small class="text-muted">Xabar ID:</small>
+                    <p class="text-white mb-0">#@Model.Id</p>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted">Yuborilgan:</small>
+                    <p class="text-white mb-0">@Model.YuborilganSana.ToString("dd MMMM yyyy")</p>
+                    <small class="text-muted">@Model.YuborilganSana.ToString("HH:mm")</small>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted">Holat:</small>
+                    <p class="mb-0">
+                        @if (Model.Oqilgan)
+                        {
+                            <span class="badge bg-success">O'qilgan</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">O'qilmagan</span>
+                        }
+                    </p>
+                </div>
+
+                <div>
+                    <small class="text-muted">Xabar uzunligi:</small>
+                    <p class="text-white mb-0">@Model.Xabar.Length belgi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

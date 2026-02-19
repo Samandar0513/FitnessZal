@@ -1,0 +1,324 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var oxirgiAzolar = ViewBag.OxirgiAzolar as List<FitnessZal.Models.Azolar>;
+    var bugungiMashgulotlar = ViewBag.BugungiMashgulotlarRoyxat as List<FitnessZal.Models.Mashgulotlar>;
+    var haftalikDaromad = ViewBag.HaftalikDaromad as List<dynamic>;
+}
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="stat-card" style="border-left-color: #28a745;">
+            <p class="text-muted mb-2">JAMI A'ZOLAR</p>
+            <h3>@ViewBag.JamiAzolar</h3>
+            <small class="text-success">
+                <i class="fas fa-arrow-up"></i> To'liq ro'yxat
+            </small>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card" style="border-left-color: #007bff;">
+            <p class="text-muted mb-2">FAOL A'ZOLAR</p>
+            <h3>@ViewBag.FaolAzolar</h3>
+            <small class="text-primary">
+                <i class="fas fa-user-check"></i> Aktiv
+            </small>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card" style="border-left-color: #ffc107;">
+            <p class="text-muted mb-2">BUGUNGI MASHG'ULOTLAR</p>
+            <h3>@ViewBag.BugungiMashgulotlar</h3>
+            <small class="text-warning">
+                <i class="fas fa-calendar-day"></i> Bugun
+            </small>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card" style="border-left-color: #dc3545;">
+            <p class="text-muted mb-2">OYLIK DAROMAD</p>
+            <h3>@ViewBag.OylikDaromad.ToString("N0") so'm</h3>
+            <small class="text-danger">
+                <i class="fas fa-chart-line"></i> Joriy oy
+            </small>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row mb-4">
+    <!-- Haftalik Daromad Chart -->
+    <div class="col-lg-8 mb-3">
+        <div class="custom-table">
+            <div class="table-header">
+                <h5 class="mb-0"><i class="fas fa-chart-area me-2"></i>Haftalik Daromad</h5>
+            </div>
+            <div class="p-4">
+                <canvas id="revenueChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="col-lg-4 mb-3">
+        <div class="custom-table">
+            <div class="table-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Tezkor ma'lumot</h5>
+            </div>
+            <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                    <div>
+                        <p class="mb-1 text-muted">O'qilmagan xabarlar</p>
+                        <h4 class="mb-0">@ViewBag.UqilmaganXabarlar</h4>
+                    </div>
+                    <a asp-controller="Aloqa" asp-action="Index" class="btn btn-primary btn-sm">
+                        <i class="fas fa-eye"></i> Ko'rish
+                    </a>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                    <div>
+                        <p class="mb-1 text-muted">Bugungi daromad</p>
+                        <h5 class="mb-0">
+                            @if (haftalikDaromad != null && haftalikDaromad.Any())
+                            {
+                                var bugun = haftalikDaromad.LastOrDefault();
+                                if (bugun != null)
+                                {
+                                    @bugun.Summa.ToString("N0")
+                                }
+                                else
+                                {
+                                    @:0
+                                }
+                            }
+                            else
+                            {
+                                @:0
+                            }
+                            so'm
+                        </h5>
+                    </div>
+                    <i class="fas fa-money-bill-wave fa-2x text-success"></i>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 text-muted">Jami xizmatlar</p>
+                        <h5 class="mb-0">5+</h5>
+                    </div>
+                    <a asp-controller="Xizmatlar" asp-action="Index" class="btn btn-outline-primary btn-sm">
+                        Boshqarish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tables Row -->
+<div class="row">
+    <!-- Oxirgi A'zolar -->
+    <div class="col-lg-6 mb-3">
+        <div class="custom-table">
+            <div class="table-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-users me-2"></i>Oxirgi Qo'shilgan A'zolar</h5>
+                <a asp-controller="Azolar" asp-action="Index" class="btn btn-light btn-sm">
+                    <i class="fas fa-list"></i> Barchasi
+                </a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Ism</th>
+                            <th>Telefon</th>
+                            <th>Tarif</th>
+                            <th>Holat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (oxirgiAzolar != null && oxirgiAzolar.Any())
+                        {
+                            foreach (var azo in oxirgiAzolar)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@azo.Ism @azo.Familiya</strong>
+                                    </td>
+                                    <td>@azo.Telefon</td>
+                                    <td>
+                                        <span class="badge bg-info">@azo.Tarif?.Nomi</span>
+                                    </td>
+                                    <td>
+                                        @if (azo.FaolAzolik)
+                                        {
+                                            <span class="badge bg-success">Faol</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Nofaol</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    Hozircha a'zolar yo'q
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bugungi Mashg'ulotlar -->
+    <div class="col-lg-6 mb-3">
+        <div class="custom-table">
+            <div class="table-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-calendar-day me-2"></i>Bugungi Mashg'ulotlar</h5>
+                <a asp-controller="Mashgulotlar" asp-action="Index" class="btn btn-light btn-sm">
+                    <i class="fas fa-calendar-alt"></i> Jadval
+                </a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Mashg'ulot</th>
+                            <th>Vaqt</th>
+                            <th>Murabbiy</th>
+                            <th>Joylar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (bugungiMashgulotlar != null && bugungiMashgulotlar.Any())
+                        {
+                            foreach (var mashgulot in bugungiMashgulotlar)
+                            {
+                                <tr>
+                                    <td><strong>@mashgulot.Nomi</strong></td>
+                                    <td>
+                                        <small>@mashgulot.BoshlanishVaqti.ToString(@"hh\:mm")</small>
+                                    </td>
+                                    <td>@mashgulot.Murabbiy?.Ism</td>
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            @mashgulot.HozirgiIshtirokchilar/@mashgulot.MaksimalIshtirokchilar
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    Bugun mashg'ulotlar yo'q
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="custom-table">
+            <div class="table-header">
+                <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Tezkor Amallar</h5>
+            </div>
+            <div class="p-4">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <a asp-controller="Azolar" asp-action="Create" class="btn btn-primary w-100 py-3">
+                            <i class="fas fa-user-plus fa-2x d-block mb-2"></i>
+                            Yangi A'zo Qo'shish
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a asp-controller="Mashgulotlar" asp-action="Create" class="btn btn-success w-100 py-3">
+                            <i class="fas fa-calendar-plus fa-2x d-block mb-2"></i>
+                            Mashg'ulot Qo'shish
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a asp-controller="Murabbiylar" asp-action="Create" class="btn btn-info w-100 py-3">
+                            <i class="fas fa-user-tie fa-2x d-block mb-2"></i>
+                            Murabbiy Qo'shish
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a asp-controller="Aksiya" asp-action="Create" class="btn btn-warning w-100 py-3">
+                            <i class="fas fa-gift fa-2x d-block mb-2"></i>
+                            Aksiya E'lon Qilish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Revenue Chart
+        var ctx = document.getElementById('revenueChart').getContext('2d');
+        var revenueData = @Html.Raw(
+        JsonSerializer.Serialize(
+        haftalikDaromad?.Select(d => (decimal)d.Summa).ToList()
+        ?? new List<decimal>()
+        )
+        );
+
+        var revenueLabels = @Html.Raw(
+        JsonSerializer.Serialize(
+        haftalikDaromad?.Select(d => ((DateTime)d.Sana).ToString("dd.MM")).ToList()
+        ?? new List<string>()
+        )
+        );
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: revenueLabels,
+                datasets: [{
+                    label: 'Daromad (so\'m)',
+                    data: revenueData,
+                    backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                    borderColor: 'rgba(0, 123, 255, 1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return value.toLocaleString() + ' so\'m';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

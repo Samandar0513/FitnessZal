@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <title>@ViewData["Title"] - Fitness Zal</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Fitness, Gym, Mashg'ulot, Murabbiy, Toshkent" name="keywords">
+    <meta content="Professional fitness markazi - zamonaviy jihozlar va tajribali murabbiylar" name="description">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Teko:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link rel="stylesheet" href="~/lib/animate/animate.min.css" />
+    <link href="~/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="~/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Yuklanmoqda...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+    <!-- Navbar & Hero Start -->
+    <div class="container-fluid header-top">
+        <div class="nav-shaps-2"></div>
+        <div class="container d-flex align-items-center">
+            <div class="d-flex align-items-center h-100">
+                <a asp-controller="Home" asp-action="Index" class="navbar-brand" style="height: 125px;">
+                    <h1 class="text-primary mb-0"><i class="fas fa-dumbbell me-2"></i> Fitness Zal</h1>
+                </a>
+            </div>
+            <div class="w-100 h-100">
+                <div class="topbar px-0 py-2 d-none d-lg-block" style="height: 45px;">
+                    <div class="row gx-0 align-items-center">
+                        <div class="col-lg-8 text-center text-lg-center mb-lg-0">
+                            <div class="d-flex flex-wrap">
+                                <div class="pe-4">
+                                    <a href="mailto:info@fitnesszal.uz" class="text-muted small">
+                                        <i class="fas fa-envelope text-primary me-2"></i>info@fitnesszal.uz
+                                    </a>
+                                </div>
+                                <div class="pe-0">
+                                    <a href="tel:+998901234567" class="text-muted small">
+                                        <i class="fa fa-phone text-primary me-2"></i>+998 90 123 45 67
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-center text-lg-end">
+                            <div class="d-flex justify-content-end">
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="text-body me-3">
+                                            <i class="fas fa-user-shield me-1"></i> Admin Panel
+                                        </a>
+                                    }
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-link text-body p-0">
+                                            <i class="fas fa-sign-out-alt me-1"></i> Chiqish
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Account" asp-action="Login" class="text-body me-3 pe-3">
+                                        <i class="fas fa-sign-in-alt me-1"></i> Kirish
+                                    </a>
+                                    <a asp-controller="Account" asp-action="Register" class="text-body me-3">
+                                        <i class="fas fa-user-plus me-1"></i> Ro'yxatdan o'tish
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-bar px-0 py-lg-0" style="height: 80px;">
+                    <nav class="navbar navbar-expand-lg navbar-light d-flex justify-content-lg-end">
+                        <a asp-controller="Home" asp-action="Index" class="navbar-brand-2">
+                            <h1 class="text-primary mb-0"><i class="fas fa-dumbbell me-2"></i> Fitness</h1>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                            <span class="fa fa-bars"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarCollapse">
+                            <div class="navbar-nav mx-0 mx-lg-auto">
+                                <a asp-controller="Home" asp-action="Index" class="nav-item nav-link">Bosh sahifa</a>
+                                <a asp-controller="Home" asp-action="Haqimizda" class="nav-item nav-link">Biz haqimizda</a>
+                                <a asp-controller="Home" asp-action="Xizmatlar" class="nav-item nav-link">Xizmatlar</a>
+                                <a asp-controller="Home" asp-action="Tariflar" class="nav-item nav-link">Tariflar</a>
+                                <a asp-controller="Home" asp-action="Jadval" class="nav-item nav-link">Jadval</a>
+                                <a asp-controller="Home" asp-action="Murabbiylar" class="nav-item nav-link">Murabbiylar</a>
+                                <a asp-controller="Home" asp-action="Aloqa" class="nav-item nav-link">Aloqa</a>
+                                <div class="nav-shaps-1"></div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar & Hero End -->
+    <!-- Main Content -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="footer-item">
+                        <h4 class="text-white mb-4"><i class="fas fa-dumbbell text-primary me-2"></i> Fitness Zal</h4>
+                        <p class="mb-3">Professional murabbiylar, zamonaviy jihozlar va qulay narxlar bilan sizning sog'ligingiz va fitnes maqsadlaringizga erishishda yordamchingiz.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="footer-item">
+                        <h4 class="text-white mb-4">Tezkor havolalar</h4>
+                        <a asp-controller="Home" asp-action="Index"><i class="fas fa-angle-right me-2"></i> Bosh sahifa</a>
+                        <a asp-controller="Home" asp-action="Haqimizda"><i class="fas fa-angle-right me-2"></i> Biz haqimizda</a>
+                        <a asp-controller="Home" asp-action="Xizmatlar"><i class="fas fa-angle-right me-2"></i> Xizmatlar</a>
+                        <a asp-controller="Home" asp-action="Tariflar"><i class="fas fa-angle-right me-2"></i> Tariflar</a>
+                        <a asp-controller="Home" asp-action="Jadval"><i class="fas fa-angle-right me-2"></i> Jadval</a>
+                        <a asp-controller="Home" asp-action="Aloqa"><i class="fas fa-angle-right me-2"></i> Aloqa</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="footer-item">
+                        <h4 class="text-white mb-4">Aloqa ma'lumotlari</h4>
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-map-marker-alt text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6 class="text-white">Manzil</h6>
+                                <p class="mb-0">Toshkent shahri, Chilonzor tumani</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-envelope text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6 class="text-white">Email</h6>
+                                <p class="mb-0">info@fitnesszal.uz</p>
+                            </div>
+                        </div>
+                        <div class="d-flex">
+                            <i class="fa fa-phone-alt text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6 class="text-white">Telefon</h6>
+                                <p class="mb-0">+998 90 123 45 67</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="footer-item">
+                        <h4 class="text-white mb-4">Ijtimoiy tarmoqlar</h4>
+                        <div class="d-flex">
+                            <a class="btn btn-primary btn-md-square me-3" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-primary btn-md-square me-3" href="#"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-primary btn-md-square me-3" href="#"><i class="fab fa-instagram"></i></a>
+                            <a class="btn btn-primary btn-md-square me-0" href="#"><i class="fab fa-telegram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+    <!-- Copyright Start -->
+    <div class="container-fluid copyright py-4">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-md-0">
+                    <span class="text-body">
+                        <i class="fas fa-copyright text-light me-2"></i>
+                        <a href="#" class="border-bottom text-white">Fitness Zal</a>, Barcha huquqlar himoyalangan.
+                    </span>
+                </div>
+                <div class="col-md-6 text-center text-md-end text-body">
+                    &copy; @DateTime.Now.Year - Professional Fitness Markazi
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Copyright End -->
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary btn-lg-square rounded-circle back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/wow/wow.min.js"></script>
+    <script src="~/lib/easing/easing.min.js"></script>
+    <script src="~/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="~/js/main.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

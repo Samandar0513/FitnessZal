@@ -1,0 +1,89 @@
+﻿@model IEnumerable<FitnessZal.Models.Tariflar>
+@{
+    ViewData["Title"] = "Tariflar";
+}
+
+<div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/img/hero-bg.jpg'); background-size: cover;">
+    <div class="container text-center py-5">
+        <h1 class="display-3 text-white mb-4 animated slideInDown">A'zolik Tariflari</h1>
+    </div>
+</div>
+
+<div class="container-fluid courses overflow-hidden py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+            <h4 class="text-primary">Bizning Tariflarimiz</h4>
+            <h1 class="display-4 text-white mb-4">O'zingizga mos tarifni tanlang</h1>
+            <p class="text-white mb-0">Har xil imkoniyatlar va narxlarga ega tariflar orasidan tanlang</p>
+        </div>
+        <div class="row gy-4 gx-0 justify-content-center">
+            @if (Model != null && Model.Any())
+            {
+                int delay = 2;
+                foreach (var tarif in Model)
+                {
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.@(delay)s">
+                        <div class="courses-item h-100">
+                            <div class="courses-item-inner p-4 text-center">
+                                <div class="mb-4">
+                                    <h3 class="text-primary">@tarif.Nomi</h3>
+                                    <h1 class="display-4 text-white">@tarif.Narx.ToString("N0")</h1>
+                                    <p class="text-white-50">so'm / @tarif.Muddat kun</p>
+                                </div>
+                                <div class="mb-4 text-start">
+                                    <p class="text-white mb-3">@tarif.Tavsif</p>
+                                    @if (!string.IsNullOrEmpty(tarif.Qamrovi))
+                                    {
+                                        <h5 class="text-primary mb-3">Qamrovi:</h5>
+                                        <ul class="list-unstyled">
+                                            @foreach (var item in tarif.Qamrovi.Split(','))
+                                            {
+                                                <li class="mb-2 text-white">
+                                                    <i class="fas fa-check text-primary me-2"></i> @item.Trim()
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                </div>
+                                <a asp-controller="Account" asp-action="Register" class="btn btn-primary w-100 py-3">
+                                    <span>Tanlash</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    delay += 2;
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center">
+                    <p class="text-white">Hozircha tariflar mavjud emas</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .pricing-card {
+        transition: all 0.3s ease;
+    }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) !important;
+            box-shadow: 0 20px 40px rgba(248, 183, 57, 0.3) !important;
+        }
+
+    .featured-card {
+        border: 2px solid #f8b739 !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: #f8b739 !important;
+        color: black !important;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+    }
+</style>

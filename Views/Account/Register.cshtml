@@ -1,0 +1,64 @@
+﻿@model FitnessZal.Models.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Ro'yxatdan o'tish";
+}
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-8">
+                <div class="bg-light rounded p-5 shadow">
+                    <div class="text-center mb-4">
+                        <h1 class="text-primary"><i class="fas fa-dumbbell"></i></h1>
+                        <h2 class="mb-3">Ro'yxatdan O'tish</h2>
+                        <p class="text-muted">Fitness Zal a'zosi bo'ling</p>
+                    </div>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            @Html.ValidationSummary(false, "", new { @class = "text-danger mb-0" })
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form method="post" asp-action="Register">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Email" class="form-control" placeholder="Email" />
+                            <label asp-for="Email">Email</label>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Parol" />
+                            <label asp-for="Password">Parol</label>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Parolni tasdiqlang" />
+                            <label asp-for="ConfirmPassword">Parolni tasdiqlang</label>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-3 mb-3">
+                            <i class="fas fa-user-plus me-2"></i>Ro'yxatdan o'tish
+                        </button>
+
+                        <div class="text-center">
+                            <p class="mb-0">
+                                Hisobingiz bormi?
+                                <a asp-action="Login" class="text-primary">Kirish</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

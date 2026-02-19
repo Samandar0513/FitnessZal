@@ -1,0 +1,158 @@
+﻿@model FitnessZal.Models.Aloqa
+@{
+    ViewData["Title"] = "Aloqa";
+}
+
+<div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/img/hero-bg.jpg'); background-size: cover;">
+    <div class="container text-center py-5">
+        <h1 class="display-3 text-white mb-4 animated slideInDown">Biz bilan bog'laning</h1>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Kontakt ma'lumotlari (chap qism) -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <h4 class="text-primary">Aloqa</h4>
+                <h1 class="display-5 mb-4">Savollaringiz bormi? Bizga yozing!</h1>
+                <p class="mb-4">Har qanday savol yoki takliflaringiz bo'lsa, biz bilan bog'laning. Biz tez orada siz bilan aloqaga chiqamiz.</p>
+
+                <!-- Manzil -->
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0 btn-lg-square bg-primary rounded-circle me-3">
+                        <i class="fa fa-map-marker-alt text-white"></i>
+                    </div>
+                    <div>
+                        <h5>Manzil</h5>
+                        <p class="mb-0">Toshkent shahri, Chilonzor tumani, 12-kvartal</p>
+                    </div>
+                </div>
+
+                <!-- Telefon -->
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0 btn-lg-square bg-primary rounded-circle me-3">
+                        <i class="fa fa-phone-alt text-white"></i>
+                    </div>
+                    <div>
+                        <h5>Telefon</h5>
+                        <p class="mb-0">+998 90 123 45 67</p>
+                        <p class="mb-0">+998 91 234 56 78</p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0 btn-lg-square bg-primary rounded-circle me-3">
+                        <i class="fa fa-envelope text-white"></i>
+                    </div>
+                    <div>
+                        <h5>Email</h5>
+                        <p class="mb-0">info@fitnesszal.uz</p>
+                    </div>
+                </div>
+
+                <!-- Ish vaqti -->
+                <div class="d-flex">
+                    <div class="flex-shrink-0 btn-lg-square bg-primary rounded-circle me-3">
+                        <i class="fa fa-clock text-white"></i>
+                    </div>
+                    <div>
+                        <h5>Ish vaqti</h5>
+                        <p class="mb-0">Dushanba - Shanba: 08:00 - 22:00</p>
+                        <p class="mb-0">Yakshanba: 09:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Xabar yuborish formasi (o'ng qism) -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="bg-light rounded p-5">
+                    <h3 class="mb-4">Xabar yuborish</h3>
+
+                    <!-- Muvaffaqiyat xabari -->
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- Xatolik xabari -->
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Iltimos, barcha maydonlarni to'g'ri to'ldiring
+                        </div>
+                    }
+
+                    <!-- Form -->
+                    <form method="post" asp-action="Aloqa">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3">
+                            <!-- Ism -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="Ism" class="form-control" placeholder="Ismingiz" />
+                                    <label asp-for="Ism">Ismingiz *</label>
+                                    <span asp-validation-for="Ism" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="Email" type="email" class="form-control" placeholder="Email" />
+                                    <label asp-for="Email">Email *</label>
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Telefon -->
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input asp-for="Telefon" class="form-control" placeholder="Telefon" />
+                                    <label asp-for="Telefon">Telefon</label>
+                                    <span asp-validation-for="Telefon" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Mavzu -->
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input asp-for="Mavzu" class="form-control" placeholder="Mavzu" />
+                                    <label asp-for="Mavzu">Mavzu *</label>
+                                    <span asp-validation-for="Mavzu" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Xabar -->
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea asp-for="Xabar" class="form-control" placeholder="Xabar" style="height: 150px"></textarea>
+                                    <label asp-for="Xabar">Xabaringiz *</label>
+                                    <span asp-validation-for="Xabar" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Submit tugmasi -->
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">
+                                    <i class="fas fa-paper-plane me-2"></i>Xabar yuborish
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

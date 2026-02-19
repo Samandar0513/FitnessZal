@@ -1,0 +1,133 @@
+﻿@model FitnessZal.Models.Mashgulotlar
+@{
+    ViewData["Title"] = "Mashg'ulotni tahrirlash";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-outline-warning">
+        <i class="fas fa-arrow-left me-2"></i>Orqaga
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header py-3">
+                <h4 class="mb-0 text-white">
+                    <i class="fas fa-calendar-alt me-2 text-warning"></i>Mashg'ulotni tahrirlash
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit" method="post">
+                    <input asp-for="Id" type="hidden" />
+
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Nomi" class="form-label text-white">
+                            <i class="fas fa-tag text-warning me-2"></i>Mashg'ulot nomi *
+                        </label>
+                        <input asp-for="Nomi" class="form-control form-control-lg" />
+                        <span asp-validation-for="Nomi" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="HaftaKuni" class="form-label text-white">
+                                <i class="fas fa-calendar-day text-warning me-2"></i>Hafta kuni *
+                            </label>
+                            <select asp-for="HaftaKuni" class="form-select form-select-lg">
+                                <option value="">Tanlang...</option>
+                                @foreach (var kun in ViewBag.HaftaKunlari as Microsoft.AspNetCore.Mvc.Rendering.SelectList)
+                                {
+                                    <option value="@kun.Text">@kun.Text</option>
+                                }
+                            </select>
+                            <span asp-validation-for="HaftaKuni" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Sana" class="form-label text-white">
+                                <i class="fas fa-calendar text-warning me-2"></i>Sana *
+                            </label>
+                            <input asp-for="Sana" type="date" class="form-control form-control-lg" />
+                            <span asp-validation-for="Sana" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="BoshlanishVaqti" class="form-label text-white">
+                                <i class="fas fa-clock text-warning me-2"></i>Boshlanish vaqti *
+                            </label>
+                            <input asp-for="BoshlanishVaqti" type="time" class="form-control form-control-lg" />
+                            <span asp-validation-for="BoshlanishVaqti" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TugashVaqti" class="form-label text-white">
+                                <i class="fas fa-clock text-warning me-2"></i>Tugash vaqti *
+                            </label>
+                            <input asp-for="TugashVaqti" type="time" class="form-control form-control-lg" />
+                            <span asp-validation-for="TugashVaqti" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="MurabbiyId" class="form-label text-white">
+                                <i class="fas fa-user-tie text-warning me-2"></i>Murabbiy *
+                            </label>
+                            <select asp-for="MurabbiyId" class="form-select form-select-lg">
+                                <option value="">Tanlang...</option>
+                                @foreach (var murabbiy in ViewBag.Murabbiylar as Microsoft.AspNetCore.Mvc.Rendering.SelectList)
+                                {
+                                    <option value="@murabbiy.Value">@murabbiy.Text</option>
+                                }
+                            </select>
+                            <span asp-validation-for="MurabbiyId" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="MaksimalIshtirokchilar" class="form-label text-white">
+                                <i class="fas fa-users text-warning me-2"></i>Maksimal ishtirokchilar *
+                            </label>
+                            <input asp-for="MaksimalIshtirokchilar" type="number" min="1" max="100" class="form-control form-control-lg" />
+                            <span asp-validation-for="MaksimalIshtirokchilar" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Tavsif" class="form-label text-white">
+                            <i class="fas fa-align-left text-warning me-2"></i>Tavsif
+                        </label>
+                        <textarea asp-for="Tavsif" class="form-control form-control-lg" rows="3"></textarea>
+                        <span asp-validation-for="Tavsif" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input asp-for="Faol" type="checkbox" class="form-check-input" id="faolCheck" />
+                            <label asp-for="Faol" class="form-check-label text-white" for="faolCheck">
+                                <i class="fas fa-toggle-on text-warning me-2"></i>Faol
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg py-3">
+                            <i class="fas fa-save me-2"></i>O'zgarishlarni saqlash
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg py-3">
+                            <i class="fas fa-times me-2"></i>Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

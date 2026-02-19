@@ -1,0 +1,113 @@
+﻿@model FitnessZal.Models.ViewModels.AzoCreateVM
+@{
+    ViewData["Title"] = "Yangi A'zo Qo'shish";
+}
+
+<div class="mb-4">
+    <h2><i class="fas fa-user-plus me-2"></i>Yangi A'zo Qo'shish</h2>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="custom-table">
+            <div class="p-4">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ism *</label>
+                            <input asp-for="Ism" class="form-control" />
+                            <span asp-validation-for="Ism" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Familiya</label>
+                            <input asp-for="Familiya" class="form-control" />
+                            <span asp-validation-for="Familiya" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Telefon *</label>
+                            <input asp-for="Telefon" class="form-control" placeholder="+998 90 123 45 67" />
+                            <span asp-validation-for="Telefon" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input asp-for="Email" type="email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tug'ilgan Sana *</label>
+                            <input asp-for="TugilganSana" type="date" class="form-control" />
+                            <span asp-validation-for="TugilganSana" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Jins *</label>
+                            <select asp-for="Jins" class="form-select">
+                                <option value="">Tanlang</option>
+                                <option value="Erkak">Erkak</option>
+                                <option value="Ayol">Ayol</option>
+                            </select>
+                            <span asp-validation-for="Jins" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Manzil</label>
+                        <textarea asp-for="Manzil" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tarif *</label>
+                        <select asp-for="TarifId" class="form-select">
+                            <option value="">Tanlang</option>
+                            @foreach (var tarif in ViewBag.Tariflar as List<FitnessZal.Models.Tariflar>)
+                            {
+                                <option value="@tarif.Id">@tarif.Nomi - @tarif.Narx.ToString("N0") so'm (@tarif.Muddat kun)</option>
+                            }
+                        </select>
+                        <span asp-validation-for="TarifId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Rasm</label>
+                        <input asp-for="RasmFile" type="file" class="form-control" accept="image/*" />
+                        <small class="text-muted">JPG, PNG, GIF (max 5MB)</small>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Saqlash
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i>Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="custom-table">
+            <div class="table-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Eslatma</h5>
+            </div>
+            <div class="p-3">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Barcha maydonlar to'ldirilishi shart</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Telefon raqami noyob bo'lishi kerak</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>A'zolik avtomatik boshlanadi</li>
+                    <li><i class="fas fa-check text-success me-2"></i>To'lov tarixi avtomatik yoziladi</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

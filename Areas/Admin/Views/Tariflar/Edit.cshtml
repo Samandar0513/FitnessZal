@@ -1,0 +1,93 @@
+﻿@model FitnessZal.Models.Tariflar
+@{
+    ViewData["Title"] = "Tarifni tahrirlash";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-outline-warning">
+        <i class="fas fa-arrow-left me-2"></i>Orqaga
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header py-3">
+                <h4 class="mb-0 text-white">
+                    <i class="fas fa-edit me-2 text-warning"></i>Tarifni tahrirlash
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit" method="post">
+                    <input asp-for="Id" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Nomi" class="form-label text-white">
+                            <i class="fas fa-tag text-warning me-2"></i>Tarif nomi *
+                        </label>
+                        <input asp-for="Nomi" class="form-control form-control-lg" />
+                        <span asp-validation-for="Nomi" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Narx" class="form-label text-white">
+                                <i class="fas fa-money-bill-wave text-warning me-2"></i>Narx (so'm) *
+                            </label>
+                            <input asp-for="Narx" type="number" min="0" step="10000" class="form-control form-control-lg" />
+                            <span asp-validation-for="Narx" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Muddat" class="form-label text-white">
+                                <i class="fas fa-calendar-alt text-warning me-2"></i>Muddat (kun) *
+                            </label>
+                            <input asp-for="Muddat" type="number" min="1" max="365" class="form-control form-control-lg" />
+                            <span asp-validation-for="Muddat" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Tavsif" class="form-label text-white">
+                            <i class="fas fa-align-left text-warning me-2"></i>Tarif tavsifi
+                        </label>
+                        <textarea asp-for="Tavsif" class="form-control form-control-lg" rows="3"></textarea>
+                        <span asp-validation-for="Tavsif" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Qamrovi" class="form-label text-white">
+                            <i class="fas fa-list-check text-warning me-2"></i>Qamrovi (vergul bilan ajrating)
+                        </label>
+                        <textarea asp-for="Qamrovi" class="form-control form-control-lg" rows="3" placeholder="Fitness zal, Dush, Shkaf, Wi-Fi, SPA..."></textarea>
+                        <small class="text-muted">Har bir xizmatni vergul bilan ajrating</small>
+                        <span asp-validation-for="Qamrovi" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="Faol" type="checkbox" class="form-check-input" id="faolCheck" />
+                            <label asp-for="Faol" class="form-check-label text-white" for="faolCheck">
+                                <i class="fas fa-toggle-on text-warning me-2"></i>Faol
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg py-3">
+                            <i class="fas fa-save me-2"></i>O'zgarishlarni saqlash
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg py-3">
+                            <i class="fas fa-times me-2"></i>Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

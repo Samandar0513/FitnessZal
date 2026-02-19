@@ -1,0 +1,226 @@
+﻿@model IEnumerable<FitnessZal.Models.Murabbiylar>
+@{
+    ViewData["Title"] = "Murabbiylar";
+}
+
+<!-- Hero Section -->
+<div class="hero-section text-center text-white py-5" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('/img/hero-bg.jpg'); background-size: cover; background-position: center; min-height: 40vh; display: flex; align-items: center; justify-content: center;">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Bizning Murabbiylar</h1>
+        <p class="lead" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Professional va tajribali murabbiylar jamoasi</p>
+    </div>
+</div>
+
+<!-- Trainers Section -->
+<section class="py-5" style="background-color: #0f0f0f;">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var murabbiy in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="card trainer-card h-100 border-0 shadow-lg" style="background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%); border-radius: 20px; overflow: hidden;">
+                        <div class="position-relative" style="height: 400px; overflow: hidden;">
+                            @if (!string.IsNullOrEmpty(murabbiy.Rasm))
+                            {
+                                <!-- TO'G'RI RASM YO'LI -->
+                                <img src="~/images/murabbiylar/@murabbiy.Rasm" class="w-100 h-100" alt="@murabbiy.Ism" style="object-fit: cover; transition: transform 0.3s ease;">
+                            }
+                            else
+                            {
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #f8b739 0%, #f39c12 100%);">
+                                    <i class="fas fa-user-tie" style="font-size: 120px; color: white;"></i>
+                                </div>
+                            }
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+                                <div class="badge bg-warning text-dark mb-2">
+                                    <i class="fas fa-award me-1"></i>@murabbiy.Tajriba yil tajriba
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-4 text-white">
+                            <h3 class="card-title fw-bold text-warning mb-2">@murabbiy.Ism @murabbiy.Familiya</h3>
+                            <p class="text-light mb-3">
+                                <i class="fas fa-certificate text-warning me-2"></i>@murabbiy.Yunalish
+                            </p>
+
+                            @if (!string.IsNullOrEmpty(murabbiy.Biografiya))
+                            {
+                                <p class="text-muted small mb-3">@murabbiy.Biografiya</p>
+                            }
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    @if (!string.IsNullOrEmpty(murabbiy.Telefon))
+                                    {
+                                        <p class="mb-1 small text-light">
+                                            <i class="fas fa-phone text-warning me-2"></i>@murabbiy.Telefon
+                                        </p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(murabbiy.Email))
+                                    {
+                                        <p class="mb-0 small text-light">
+                                            <i class="fas fa-envelope text-warning me-2"></i>@murabbiy.Email
+                                        </p>
+                                    }
+                                </div>
+                                <a asp-action="Aloqa" class="btn btn-warning rounded-pill px-4">
+                                    <i class="fas fa-calendar-check me-2"></i>Band qilish
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-user-tie fa-5x text-muted mb-4"></i>
+                <h3 class="text-white">Hozircha murabbiylar mavjud emas</h3>
+                <p class="text-muted">Tez orada professional murabbiylar jamoasi qo'shiladi</p>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Why Choose Our Trainers -->
+<section class="py-5" style="background-color: #1a1a1a;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-white mb-3">Nega bizning murabbiylar?</h2>
+            <p class="text-muted lead">Professional jamoamiz sizni maqsadlaringizga yetkazadi</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div class="mb-3" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-graduation-cap fa-2x text-white"></i>
+                    </div>
+                    <h4 class="text-warning fw-bold mb-3">Sertifikatlangan</h4>
+                    <p class="text-light">Barcha murabbiylarimiz xalqaro sertifikatlarga ega va doimiy ravishda o'z bilimlarini oshirishadi</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div class="mb-3" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user-friends fa-2x text-white"></i>
+                    </div>
+                    <h4 class="text-warning fw-bold mb-3">Individual yondashuv</h4>
+                    <p class="text-light">Har bir mijoz uchun maxsus dastur ishlab chiqamiz va individual yondashuvni ta'minlaymiz</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div class="mb-3" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-trophy fa-2x text-white"></i>
+                    </div>
+                    <h4 class="text-warning fw-bold mb-3">Natijaga yo'naltirilgan</h4>
+                    <p class="text-light">Maqsadlaringizga erishish uchun barcha zarur vositalar va qo'llab-quvvatlashni taqdim etamiz</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5" style="background: linear-gradient(135deg, #f8b739 0%, #f39c12 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark mb-3">Mijozlar fikri</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow h-100" style="background-color: rgba(255,255,255,0.95); border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-dark mb-3">"Professional murabbiylar! 3 oyda 15 kg yo'qotdim. Rahmat!"</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <strong>A.S</strong>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 text-dark fw-bold">Alisher Saidov</h6>
+                                <small class="text-muted">Premium a'zo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow h-100" style="background-color: rgba(255,255,255,0.95); border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-dark mb-3">"Eng zo'r murabbiylar! Individual dastur tuzib berishdi va doim qo'llab-quvvatlashadi."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <strong>M.N</strong>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 text-dark fw-bold">Madina Norova</h6>
+                                <small class="text-muted">Standard a'zo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow h-100" style="background-color: rgba(255,255,255,0.95); border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-dark mb-3">"Juda yaxshi tajriba! Murabbiylar bilimdon va do'stona. Tavsiya qilaman!"</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <strong>J.R</strong>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 text-dark fw-bold">Javohir Rahimov</h6>
+                                <small class="text-muted">Basic a'zo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .trainer-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .trainer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(248, 183, 57, 0.3) !important;
+        }
+
+            .trainer-card:hover img {
+                transform: scale(1.1);
+            }
+</style>

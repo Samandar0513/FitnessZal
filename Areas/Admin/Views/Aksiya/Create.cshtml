@@ -1,0 +1,90 @@
+﻿@model FitnessZal.Models.ViewModels.AksiyaCreateVM
+@{
+    ViewData["Title"] = "Yangi aksiya qo'shish";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-outline-warning">
+        <i class="fas fa-arrow-left me-2"></i>Orqaga
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header py-3">
+                <h4 class="mb-0 text-white">
+                    <i class="fas fa-percent me-2 text-warning"></i>Yangi aksiya qo'shish
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Nomi" class="form-label text-white">
+                            <i class="fas fa-tag text-warning me-2"></i>Aksiya nomi *
+                        </label>
+                        <input asp-for="Nomi" class="form-control form-control-lg" placeholder="Yangi yil aksiyasi" />
+                        <span asp-validation-for="Nomi" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Tavsif" class="form-label text-white">
+                            <i class="fas fa-align-left text-warning me-2"></i>Tavsif *
+                        </label>
+                        <textarea asp-for="Tavsif" class="form-control form-control-lg" rows="4"></textarea>
+                        <span asp-validation-for="Tavsif" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="FoizChegirma" class="form-label text-white">
+                                <i class="fas fa-percent text-warning me-2"></i>Chegirma (%) *
+                            </label>
+                            <input asp-for="FoizChegirma" type="number" min="0" max="100" class="form-control form-control-lg" placeholder="20" />
+                            <span asp-validation-for="FoizChegirma" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="BoshlanishSana" class="form-label text-white">
+                                <i class="fas fa-calendar-alt text-warning me-2"></i>Boshlanish *
+                            </label>
+                            <input asp-for="BoshlanishSana" type="date" class="form-control form-control-lg" />
+                            <span asp-validation-for="BoshlanishSana" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="TugashSana" class="form-label text-white">
+                                <i class="fas fa-calendar-check text-warning me-2"></i>Tugash *
+                            </label>
+                            <input asp-for="TugashSana" type="date" class="form-control form-control-lg" />
+                            <span asp-validation-for="TugashSana" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="RasmFile" class="form-label text-white">
+                            <i class="fas fa-image text-warning me-2"></i>Rasm
+                        </label>
+                        <input asp-for="RasmFile" type="file" class="form-control form-control-lg" accept="image/*" />
+                        <span asp-validation-for="RasmFile" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg py-3">
+                            <i class="fas fa-save me-2"></i>Saqlash
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg py-3">
+                            <i class="fas fa-times me-2"></i>Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
